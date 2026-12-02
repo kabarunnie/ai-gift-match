@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 선물 궁합 찾기 — 크리스마스 AI 기기 선물 고르기 · AI머니</title>
+<meta name="description" content="받는 사람의 폰·예산·받는 날·취향을 고르면 AI 기기 선물 4종(버즈4·버즈4 프로·워치9·AI 안경) 중 맞는 것을 골라 선물 카드 PNG로 저장해요. 가격은 공식 판매처 표시가만, 제휴 링크 없음. 설치·가입 없음.">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#F6ECE1; --paper:#FFFBF6; --ink:#1A1917; --muted:#6A6158; --line:#D6C4B0; --rule:#E8DACB; --coral:#A94832; --coral2:#C9644C; --soft:#FCF6EE; --sage:#4F6B52; --sageT:#E4EDE3; --ochreT:#F3E7CD; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  .kicker { display:inline-block; background:var(--coral); color:#FFFBF6; font-weight:700; font-size:13px; padding:3px 10px; border-radius:6px; margin:0 0 10px; }
+  h1 { font-size: 32px; margin: 0 0 6px; letter-spacing:-0.6px; line-height:1.25; }
+  .lead { margin: 0; color: var(--muted); }
+  .card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; margin: 22px 0; overflow: hidden; }
+  .card .bar { display:flex; gap:8px; align-items:center; padding: 12px 18px; border-bottom: 1px solid var(--rule); background: var(--soft); color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+  .card .bar b { color: var(--ink); font-size: 15px; }
+  .no { background: var(--coral); color:#FFFBF6; border-radius: 50%; width: 24px; height: 24px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+  .body { padding: 16px 18px 20px; }
+  .q { margin: 4px 0 14px; } .q > b { display:block; font-size: 15px; margin-bottom: 6px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chips button { font: inherit; font-weight:700; border:1.5px solid var(--line); background:#fff; color:var(--ink); border-radius: 999px; padding: 7px 14px; cursor:pointer; }
+  .chips button[aria-pressed=true] { background: var(--ink); color:#FFFBF6; border-color: var(--ink); }
+  label { font-weight:700; font-size:14px; display:block; margin: 8px 0 4px; }
+  input[type=text] { width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font: inherit; }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button.act { font: inherit; font-weight: 800; background: var(--coral); color: #FFFBF6; border: 0; border-radius: 10px; padding: 11px 18px; cursor: pointer; margin: 10px 8px 0 0; }
+  button.ghost { background: transparent; color: var(--coral); border: 1.5px solid var(--coral); }
+  .pick { background:#FBEAE2; border:1.5px solid var(--coral2); border-radius: 14px; padding: 14px 16px; }
+  .pick h2 { margin: 0 0 4px; font-size: 24px; } .price { color: var(--coral); font-weight: 800; font-size: 20px; }
+  table { border-collapse: collapse; width:100%; font-size:14px; margin-top: 12px; } td, th { border-bottom:1px solid var(--rule); padding:8px 6px; text-align:left; vertical-align: top; } th { color: var(--muted); font-size: 13px; }
+  .tag { display:inline-block; font-size:12px; font-weight:800; padding:1px 8px; border-radius: 999px; background: var(--sageT); color: var(--sage); }
+  .tag.cut { background: var(--rule); color: var(--muted); }
+  #out svg { width: 100%; max-width: 540px; height: auto; display:block; margin: 14px auto 0; border-radius: 12px; }
+  .small { font-size: 13px; color: var(--muted); }
+  .notice { background:#FBEAE2; border:1.5px solid var(--coral2); border-radius:12px; padding: 12px 16px; margin: 18px 0; font-size: 14px; }
+  .how { background: var(--ochreT); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+  .how li { margin: 2px 0; }
+  a { color: var(--coral); } footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) { .two { grid-template-columns: 1fr; } h1 { font-size: 27px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="kicker">AI머니 · 무료 체험판</span>
+  <h1>AI 선물 궁합 찾기 🎁</h1>
+  <p class="lead">받는 사람의 <b>폰·예산·받는 날·취향</b>만 고르면 AI 기기 선물 4가지 중 맞는 걸 골라 줘요. 결과는 <b>선물 카드 PNG</b>로 저장돼요. 몇 번이든 무료, 설치·가입 없이 <b>내 브라우저 안에서만</b> 계산해요.</p>
+</header>
+<div class="notice">삼성전자·젠틀몬스터·구글과 관계없는 개인 제작물이에요. 가격은 공식 판매처 표시가(<b>2026년 12월 2일 확인</b>)이고, 할인·쿠폰·재고에 따라 달라질 수 있어요. 제휴 링크는 없어요.</div>
+
+<section class="card" id="ask">
+  <div class="bar"><span class="no">1</span><b>받는 사람 고르기</b><span>— 5가지 질문</span></div>
+  <div class="body">
+    <div class="q"><b>① 받는 사람의 폰은?</b><div class="chips" id="phone"></div></div>
+    <div class="q"><b>② 예산은 얼마까지?</b><div class="chips" id="budget"></div></div>
+    <div class="q"><b>③ 언제까지 받아야 해요?</b><div class="chips" id="when"></div></div>
+    <div class="q"><b>④ 만 18세 이상인가요?</b><div class="chips" id="adult"></div></div>
+    <div class="q"><b>⑤ 이 사람은… (여러 개 골라도 돼요)</b><div class="chips" id="likes"></div></div>
+    <div class="two">
+      <div><label for="to">받는 사람(카드에 적혀요)</label><input type="text" id="to" maxlength="10" placeholder="예: 엄마"></div>
+      <div><label for="from">보내는 사람(비워도 돼요)</label><input type="text" id="from" maxlength="10" placeholder="예: 막내"></div>
+    </div>
+    <button class="act" id="goBtn" type="button">선물 찾기</button>
+    <button class="act ghost" id="sampleBtn" type="button">예시로 바로 보기</button>
+    <p class="small" id="msg0"></p>
+  </div>
+</section>
+
+<section class="card" id="result" hidden>
+  <div class="bar"><span class="no">2</span><b>산타가 고른 AI 선물</b><span id="rinfo"></span></div>
+  <div class="body">
+    <div class="pick" id="pick"></div>
+    <table><thead><tr><th>선물</th><th>공식가</th><th>판정</th><th>이유</th></tr></thead><tbody id="tb"></tbody></table>
+    <p class="small">「궁합」 별은 고른 취향과 폰 호환으로 이 페이지가 센 점수예요. 실제 만족도를 재는 건 아니에요.</p>
+    <button class="act" id="pngBtn" type="button">선물 카드 PNG 저장</button>
+    <button class="act ghost" id="againBtn" type="button">다른 사람 고르기</button>
+    <p class="small" id="msg"></p>
+    <div id="out"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="bar"><span class="no">?</span><b>선물 전에 알아 둘 것</b><span>— 공식 판매처·뉴스룸 기준, 12/2 확인</span></div>
+  <div class="body how"><ul style="margin:0;padding-left:18px">
+    <li><b>AI 기능은 폰과 짝</b>이에요. AI 안경은 일부 계산을 연결된 폰과 나눠 처리해요(삼성전자 뉴스룸).</li>
+    <li><b>아이폰</b>: AI 안경은 조건부(아이폰 13 이후·메모리 6GB 이상·iOS 26.6 이상, iOS용 Glasses 앱은 「출시 예정」 표기). 워치9은 iOS 연결을 지원하지 않아요. 버즈4는 블루투스로 음악은 되지만 갤럭시 웨어러블 앱·AI 통역은 안 돼요.</li>
+    <li><b>AI 안경 출고</b>: 젠틀몬스터 공식 스토어는 2차 프리오더 중이고 모델별로 순차 출고해요(12/2 기준 대부분 1~3월). 정식 출시는 12월 10일.</li>
+    <li><b>매장 체험</b>: 젠틀몬스터 공식 스토어는 12월 10일 이후 한국 일부 매장(하우스 노웨어 서울·도산, 젠틀몬스터 서울 롯데타워·신세계 센텀시티·더현대 서울·신세계 강남)에서 체험·구매할 수 있다고 안내해요.</li>
+    <li>한국에는 <b>젠틀몬스터 컬렉션만</b> 나와요. 함께 공개된 워비파커 안경은 한국에서 팔지 않아요(뉴스룸: 「한국에서는 젠틀몬스터 컬렉션만 출시」).</li>
+    <li>AI 안경은 <b>만 18세 이상</b>, 본인 구글 계정이 있어야 설정할 수 있어요.</li>
+  </ul>
+  <p class="small" style="margin:8px 0 0">출처: <a href="https://www.samsung.com/sec/buds/">삼성닷컴 버즈</a> · <a href="https://www.samsung.com/sec/buds/galaxy-buds/galaxy-buds4/">버즈4</a> · <a href="https://www.samsung.com/sec/watches/all-watches/">워치 목록</a> · <a href="https://www.samsung.com/sec/watches/galaxy-watch/galaxy-watch9/">워치9</a> · <a href="https://www.gentlemonster.com/kr/ko/category/sunglasses/intelligent-eyewear">젠틀몬스터 인텔리전트 아이웨어</a> · <a href="https://www.gentlemonster.com/kr/ko/intelligent-eyewear/overview">소개·매장</a> · <a href="https://www.gentlemonster.com/kr/ko/intelligent-eyewear/user-guide">사용 가이드</a> · <a href="https://news.samsung.com/kr/">삼성전자 뉴스룸(2026/11/12)</a></p>
+  </div>
+</section>
+
+<footer>만든 곳: AI머니(@aisuwang) · <a href="https://github.com/kabarunnie/ai-gift-match">소스 (MIT)</a> · 삼성전자·젠틀몬스터·구글과 관계없는 개인 제작물이에요.</footer>
+</div>
+<script src="kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const S = { phone: null, budget: null, when: null, adult: null, likes: [] };
+  let lastSVG = '', last = null, isSample = false;
+  const OPTS = {
+    phone: Object.entries(K.PHONES),
+    budget: K.BUDGETS.map(b => [b, (b / 10000) + '만 원까지']),
+    when: [['before', '크리스마스 전에 꼭'], ['later', '늦어도 괜찮아요']],
+    adult: [['yes', '네'], ['no', '아니요'], ['unknown', '모르겠어요']],
+  };
+  function chips(key, multi) {
+    const box = $(key), list = multi ? Object.entries(K.LIKES) : OPTS[key];
+    box.innerHTML = '';
+    list.forEach(([v, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.v = v;
+      b.setAttribute('aria-pressed', String(multi ? S.likes.includes(v) : String(S[key]) === String(v)));
+      b.onclick = () => {
+        if (multi) { S.likes = S.likes.includes(v) ? S.likes.filter(x => x !== v) : S.likes.concat(v); }
+        else S[key] = key === 'budget' ? +v : v;
+        draw();
+      };
+      box.appendChild(b);
+    });
+  }
+  function draw() { chips('phone'); chips('budget'); chips('when'); chips('adult'); chips('likes', true); }
+  const LV = { full: 'AI 기능 됨', cond: '조건부', part: '일부만', ask: '폰 확인', no: '안 됨' };
+  const won = n => n.toLocaleString('ko-KR') + '원';
+  function show(q, opt) {
+    const r = K.recommend(q); last = { r, opt };
+    const p = r.pick;
+    $('pick').innerHTML = p
+      ? `<div class="small">1순위 · 궁합 ${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div><h2></h2><div class="price"></div><div class="small" id="pnote"></div><p id="pwhy" style="margin:8px 0 4px"></p><p class="small" id="pchk" style="margin:0"></p><p class="small" style="margin:6px 0 0"><a id="plink" rel="noopener" target="_blank">공식 판매처에서 보기</a> (제휴 아님)</p>`
+      : `<h2>이번엔 AI 기기 말고 다른 선물이 좋아요</h2><p class="small">고른 조건(폰·예산·받는 날)에 맞는 AI 기기가 4가지 중에 없었어요. 예산이나 받는 날을 바꿔 보세요.</p>`;
+    if (p) {
+      $('pick').querySelector('h2').textContent = p.p.name;
+      $('pick').querySelector('.price').textContent = p.p.priceText;
+      $('pnote').textContent = p.p.priceNote + ' · ' + p.p.status;
+      $('pwhy').textContent = '고른 이유: ' + (p.why.length ? p.why.join(' · ') : p.p.pitch);
+      $('pchk').textContent = '선물 전에 확인: ' + p.checks.join(' / ');
+      $('plink').href = p.p.url;
+    }
+    const tb = $('tb'); tb.innerHTML = '';
+    r.list.forEach(x => {
+      const tr = document.createElement('tr');
+      const td = t => { const e = document.createElement('td'); e.textContent = t; tr.appendChild(e); return e; };
+      td(x.p.short); td(x.p.priceText);
+      const j = document.createElement('td'); const s = document.createElement('span'); s.className = 'tag' + (x.ok ? '' : ' cut'); s.textContent = x.ok ? LV[x.lv] : '제외'; j.appendChild(s); tr.appendChild(j);
+      td(x.ok ? (x.checks[0] || '') : x.cut.join(' / '));
+      tb.appendChild(tr);
+    });
+    $('rinfo').textContent = '— ' + K.PHONES[q.phone] + ' · ' + (q.budget / 10000) + '만 원까지' + (isSample ? ' (예시)' : '');
+    lastSVG = K.toCardSVG(r, Object.assign({ sample: isSample }, opt));
+    $('out').innerHTML = lastSVG; $('result').hidden = false; $('msg').textContent = '';
+    if ($('result').scrollIntoView) $('result').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('goBtn').onclick = () => {
+    const miss = ['phone', 'budget', 'when', 'adult'].filter(k => S[k] === null);
+    if (miss.length) { $('msg0').textContent = '①~④를 하나씩 골라 주세요.'; return; }
+    $('msg0').textContent = ''; isSample = false;
+    show({ phone: S.phone, budget: S.budget, when: S.when, adult: S.adult, likes: S.likes }, { to: $('to').value.trim(), from: $('from').value.trim() });
+  };
+  $('sampleBtn').onclick = () => {
+    Object.assign(S, { phone: K.SAMPLE.phone, budget: K.SAMPLE.budget, when: K.SAMPLE.when, adult: K.SAMPLE.adult, likes: K.SAMPLE.likes.slice() });
+    $('to').value = K.SAMPLE.to; $('from').value = K.SAMPLE.from; draw(); isSample = true;
+    show(K.SAMPLE, { to: K.SAMPLE.to, from: K.SAMPLE.from });
+  };
+  $('againBtn').onclick = () => { Object.assign(S, { phone: null, budget: null, when: null, adult: null, likes: [] }); $('to').value = ''; $('from').value = ''; draw(); $('result').hidden = true; if ($('ask').scrollIntoView) $('ask').scrollIntoView({ behavior: 'smooth' }); };
+  $('pngBtn').onclick = () => {
+    if (!lastSVG) return;
+    const img = new Image(); const url = URL.createObjectURL(new Blob([lastSVG], { type: 'image/svg+xml' }));
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; c.getContext('2d').drawImage(img, 0, 0, 1080, 1350); URL.revokeObjectURL(url);
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'AI-선물-카드.png'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1500); $('msg').textContent = 'PNG 저장: 1080×1350'; }, 'image/png');
+    };
+    img.onerror = () => { $('msg').textContent = '이 브라우저에선 PNG로 바꾸지 못했어요. 카드 화면을 길게 눌러 저장하거나 캡처해 주세요.'; };
+    img.src = url;
+  };
+  draw();
+})();
+</script>
+</body>
+</html>

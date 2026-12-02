@@ -1,0 +1,8 @@
+{
+  "name": "ai-gift-match",
+  "version": "1.0.0",
+  "description": "AI 선물 궁합 찾기. 받는 사람의 폰·예산·받는 날·취향을 고르면 AI 기기 선물 4종 중 맞는 것을 골라 선물 카드 PNG로 저장하는 정적 페이지.",
+  "license": "MIT",
+  "private": true,
+  "scripts": { "test": "node --test test/kit.test.js" }
+}
